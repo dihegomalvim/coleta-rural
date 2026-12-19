@@ -1,12 +1,17 @@
 Coleta Rural
-Versão: 1.2.5
-Data: 26/11/2026
+Versão: 1.2.6
+Data: 19/12/2026
 
 Desenvolvedor:
 Dihêgo Augusto Gomes Malvim de Barros
 
-Tela principal reorganizada em 4 abas, com "Camada de destino" e o botão
+Tela principal reorganizada em 5 abas, com "Camada de destino" e o botão
 "Gerir Camadas" sempre visíveis no topo, independente da aba ativa.
+
+- "Declara Rural" (nova): carrega os polígonos do Declara Rural (público
+  ou administrador) e, para o polígono selecionado no mapa, gera o
+  relatório em PDF de sobreposição com as outras camadas do projeto. O botão
+  "Atualizar camada" busca de novo no banco.
 
 - "Memorial Coleta Rural" (fluxo original, inalterado): importa o PDF
   gerado pelo sistema Coleta Rural. Ganhou dois campos novos, CIR (com

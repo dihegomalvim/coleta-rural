@@ -36,6 +36,10 @@ _LINHA_PLANTA_DECIMAL = re.compile(
 _LINHA_PLANTA_GMS = re.compile(
     r"\bV(\d{1,4})\s+\S+\s+(" + _GMS + r")([WOE])\s*(" + _GMS + r")([SN])"
 )
+# planta em UTM: V1 código Este Norte (ex.: 190.423,91 9.055.696,06)
+_LINHA_PLANTA_UTM = re.compile(
+    r"\bV(\d{1,4})\s+\S+\s+(\d{1,3}(?:\.\d{3})*,\d+)\s+(\d{1,3}(?:\.\d{3})+,\d+)"
+)
 
 
 def eh_coletapro(texto):
@@ -163,8 +167,40 @@ def _poligonais_planta(texto):
 
     linhas = [(numero, ponto) for _, numero, ponto in sorted(achados)]
 
+    if not linhas:
+        return _poligonais_planta_utm(secao)
+
     return [
         {"sistema": "geografico", "vertices": a}
+        for a in _separar_aneis(linhas)
+    ]
+
+
+def _poligonais_planta_utm(secao):
+    """Planta em UTM: 'V Código Este (E) Norte (N)', com 'Fuso UTM 25S' e
+    'Datum SIRGAS2000' no rodapé da tabela."""
+
+    linhas = [
+        (int(m.group(1)), (_numero(m.group(2)), _numero(m.group(3))))
+        for m in _LINHA_PLANTA_UTM.finditer(secao)
+    ]
+
+    if not linhas:
+        return []
+
+    fuso = re.search(r"Fuso\s+UTM\s+(\d{2})\s*S", secao)
+    datum = re.search(r"Datum\s+(SIRGAS\s*2000|SAD\s*69|WGS\s*84)", secao)
+
+    if not fuso:
+        return []
+
+    return [
+        {
+            "sistema": "utm",
+            "vertices": a,
+            "fuso": int(fuso.group(1)),
+            "datum": re.sub(r"\s", "", datum.group(1)) if datum else "SIRGAS2000",
+        }
         for a in _separar_aneis(linhas)
     ]
 
@@ -249,7 +285,10 @@ def extrair_poligonais(texto):
     if re.search(r"descri[çc][ãa]o\s+deste\s+per[íi]metro", texto):
         return _poligonais_texto_corrido(texto)
 
-    if re.search(r"V\s+C[óo]digo\s+Longitude\s+Latitude", texto):
+    if re.search(
+        r"V\s+C[óo]digo\s+(?:Longitude\s+Latitude|Este\s*\(E\)\s+Norte\s*\(N\))",
+        texto
+    ):
         return _poligonais_planta(texto)
 
     return _poligonais_tabela_memorial(texto)
@@ -335,7 +374,7 @@ def extrair_dados(texto):
         dados["area"] = area
 
     if re.search(r"PLANTA\s+DE\s+LEVANTAMENTO", texto) and re.search(
-        r"V\s+C[óo]digo\s+Longitude", texto
+        r"V\s+C[óo]digo\s+(?:Longitude|Este\s*\(E\))", texto
     ):
         _dados_planta(texto, dados)
         return dados

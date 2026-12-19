@@ -51,6 +51,7 @@ from qgis.gui import QgsVertexMarker
 
 from .configuracoes_dialog import ConfiguracoesDialog
 from . import coordenadas
+from . import declara_rural_aba
 from . import leitor_coletapro
 from . import memorial_pdf
 from . import municipios_pe
@@ -683,6 +684,14 @@ class ColetaRuralDialog(QtWidgets.QDialog, FORM_CLASS):
         # janela e só revelado (com a janela expandida) quando uma
         # imagem é anexada, para deixar claro pra quem está usando qual
         # imagem foi selecionada.
+        # nova aba "Declara Rural" (módulo independente; cria a aba sozinho)
+        declara_rural_aba.instalar(self)
+
+        # com 5 abas a barra não cabe nos 445px do .ui (só aparecia com as
+        # setas de rolagem): alarga a janela até todas as abas ficarem
+        # visíveis, qualquer que seja a escala da tela
+        self._ajustar_largura_para_abas()
+
         self._largura_padrao_janela = self.width()
         _largura_painel_planta = 600  # 50% maior que os 400px originais
         self._largura_com_painel_planta = (
@@ -814,6 +823,22 @@ class ColetaRuralDialog(QtWidgets.QDialog, FORM_CLASS):
         self.toolbar.setObjectName(
             "Coleta Rural"
         )
+
+    def _ajustar_largura_para_abas(self):
+        """Alarga a janela (e o QTabWidget) o bastante para que a barra de
+        abas apareça inteira, sem as setas de rolagem."""
+
+        necessaria = self.tabWidget.tabBar().sizeHint().width() + 12
+        faltando = necessaria - self.tabWidget.width()
+
+        if faltando <= 0:
+            return
+
+        geometria = self.tabWidget.geometry()
+        geometria.setWidth(necessaria)
+        self.tabWidget.setGeometry(geometria)
+
+        self.resize(self.width() + faltando, self.height())
 
     def eventFilter(self, objeto, evento):
 
@@ -2924,7 +2949,7 @@ class ColetaRuralDialog(QtWidgets.QDialog, FORM_CLASS):
 
         requisicao = urllib.request.Request(
             url,
-            headers={"User-Agent": "ColetaRural-QGIS-Plugin/1.2.5"}
+            headers={"User-Agent": "ColetaRural-QGIS-Plugin/1.2.6"}
         )
 
         try:

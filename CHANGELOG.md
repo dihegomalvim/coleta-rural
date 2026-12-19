@@ -6,6 +6,16 @@ O formato segue o padrão de versionamento semântico (Semantic Versioning).
 
 ---
 
+## [1.2.6] - 2026-12-19
+
+### Adicionado
+
+- **Nova aba Declara Rural:** carrega os polígonos do Declara Rural (público ou administrador) e, para o polígono selecionado no mapa, gera um relatório em PDF com a sobreposição dele com as outras camadas de polígonos do projeto (SIGEF, CAR etc.), sem precisar escolher camadas. O botão "Atualizar camada" busca de novo no banco e atualiza a camada já carregada (polígonos novos aparecem sem recarregar). A senha do administrador é digitada na própria aba e nunca é gravada; o relatório não imprime nome de pessoa nem CPF. Detalhes em `DECLARA_RURAL_ABA.md`.
+- **Coleta Pro:** a **planta de levantamento georreferenciado com tabela de coordenadas em UTM** (colunas "Este (E)" e "Norte (N)", com "Fuso UTM 25S" e "Datum SIRGAS2000" no rodapé da tabela) agora é lida nas abas "Memorial Coleta Rural" e "Memorial Genérico", com Imóvel, Município/UF, proprietário, CPF, CIR, Matrícula e Área preenchidos como nas plantas em graus. Antes, só as plantas com a tabela em graus decimais ou GMS eram reconhecidas.
+- Conferido com um conjunto real do Coleta Pro (memorial descritivo, memorial narrativo e as três plantas, em graus decimais, GMS e UTM): os cinco documentos resultam no mesmo polígono de 36 vértices.
+
+---
+
 ## [1.2.5] - 2026-11-26
 
 ### Adicionado
@@ -250,4 +260,4 @@ Coleta Rural
 
 **Versão atual**
 
-1.2.5
+1.2.6
