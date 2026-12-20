@@ -2949,7 +2949,7 @@ class ColetaRuralDialog(QtWidgets.QDialog, FORM_CLASS):
 
         requisicao = urllib.request.Request(
             url,
-            headers={"User-Agent": "ColetaRural-QGIS-Plugin/1.2.6"}
+            headers={"User-Agent": "ColetaRural-QGIS-Plugin/1.2.7"}
         )
 
         try:

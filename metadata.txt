@@ -8,7 +8,7 @@ qgisMinimumVersion=3.28
 
 description=Imports Coleta Rural PDF survey reports and other memorial descritivo formats (any Brazilian state), automatically creating polygon features in QGIS vector layers — and generates memorial descritivo PDF reports from selected polygons, recognizing SIGEF/CAR public layers.
 
-version=1.2.6
+version=1.2.7
 
 author=Dihêgo Augusto Gomes Malvim de Barros - INCRA Pernambuco
 
@@ -39,7 +39,7 @@ deprecated=False
 server=False
 
 changelog=
-    1.2.6
+    1.2.7
     - Nova aba Declara Rural: carrega os polígonos do Declara Rural (público ou administrador) e gera o relatório em PDF de sobreposição do polígono selecionado no mapa com as outras camadas do projeto; o botão Atualizar camada busca de novo no banco.
     - Coleta Pro: a planta de levantamento georreferenciado com a tabela de coordenadas em UTM (Este/Norte, fuso e datum no rodapé) passa a ser lida, além das plantas em graus decimais e GMS.
     1.2.5

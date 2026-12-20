@@ -6,7 +6,7 @@ O formato segue o padrão de versionamento semântico (Semantic Versioning).
 
 ---
 
-## [1.2.6] - 2026-12-19
+## [1.2.7] - 2026-12-20
 
 ### Adicionado
 
@@ -260,4 +260,4 @@ Coleta Rural
 
 **Versão atual**
 
-1.2.6
+1.2.7

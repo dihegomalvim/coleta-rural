@@ -1,6 +1,6 @@
 Coleta Rural
-Versão: 1.2.6
-Data: 19/12/2026
+Versão: 1.2.7
+Data: 20/12/2026
 
 Desenvolvedor:
 Dihêgo Augusto Gomes Malvim de Barros
