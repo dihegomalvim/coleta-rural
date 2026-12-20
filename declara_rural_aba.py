@@ -60,7 +60,7 @@ from qgis.core import (
 # ---------------------------------------------------------------------------------------------------------------------
 # Endereço e chave PÚBLICA (publishable) do Declara Rural: os mesmos que o site e o app já expõem a qualquer visitante.
 DR_URL = "https://ewpsdivrwfyainqmaujx.supabase.co"
-DR_CHAVE = "sb_publishable_kpE35UyIBn-lrXMu5OTFDw_-Xy9HdnU"
+DR_CHAVE = "sb_publishable_kpE35UyIBn-lrXMu5OTFDw_-Xy9HdnU"  # pragma: allowlist secret (chave pública, não é segredo)
 DR_REF = "ewpsdivrwfyainqmaujx"
 
 TIMEOUT_S = 40
@@ -251,7 +251,7 @@ def _estilo_declara(camada):
 def camada_administrador(host, porta, banco, usuario, senha, visao, filtro=""):
     """Camada PostGIS do schema dr_admin. A senha só vai para o objeto da camada na memória (nunca é gravada por nós)."""
     uri = QgsDataSourceUri()
-    uri.setConnection(host, str(porta), banco, usuario, senha, QgsDataSourceUri.SslRequire)
+    uri.setConnection(host, str(porta), banco, usuario, senha, QgsDataSourceUri.SslMode.SslRequire)
     uri.setDataSource("dr_admin", visao, "geom", filtro, "id")
     camada = QgsVectorLayer(uri.uri(False), "Declara Rural — administrador ({})".format(visao), "postgres")
     if camada.isValid():
@@ -406,8 +406,8 @@ def gerar_relatorio_pdf(caminho, resultados, resumo, nome_fonte, nomes_comparada
         impressora.setPageSize(QtGui.QPageSize(QtGui.QPageSize.PageSizeId.A4))
         impressora.setPageMargins(QtCore.QMarginsF(14, 14, 14, 14), QtGui.QPageLayout.Unit.Millimeter)
     except Exception:  # versões antigas do Qt
-        impressora.setPaperSize(QPrinter.A4)
-        impressora.setPageMargins(14, 14, 14, 14, QPrinter.Millimeter)
+        impressora.setPaperSize(QPrinter.PageSize.A4)
+        impressora.setPageMargins(14, 14, 14, 14, QPrinter.Unit.Millimeter)
     documento.print_(impressora)
     return caminho
 
@@ -592,7 +592,7 @@ class AbaDeclaraRural(QtWidgets.QWidget):
     # ---- camadas do projeto
     def _camadas_poligono(self):
         return [c for c in QgsProject.instance().mapLayers().values()
-                if isinstance(c, QgsVectorLayer) and c.isValid() and c.geometryType() == QgsWkbTypes.PolygonGeometry]
+                if isinstance(c, QgsVectorLayer) and c.isValid() and c.geometryType() == QgsWkbTypes.GeometryType.PolygonGeometry]
 
     @staticmethod
     def _eh_declara(camada):
